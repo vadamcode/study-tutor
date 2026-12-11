@@ -1,0 +1,14 @@
+{"question": "Where does the oxygen released during photosynthesis come from?", "must_include": ["water"], "source": "biology_photosynthesis.md"}
+{"question": "Where does the Calvin cycle take place and what does it need?", "must_include": ["stroma", "ATP", "NADPH"], "source": "biology_photosynthesis.md"}
+{"question": "Why do leaves look green?", "must_include": ["green", "chlorophyll"], "source": "biology_photosynthesis.md"}
+{"question": "What happens to the rate of photosynthesis above the optimum temperature?", "must_include": ["enzym"], "source": "biology_photosynthesis.md"}
+{"question": "Where does most of a plant's mass come from?", "must_include": ["CO2|carbon dioxide|air"], "source": "biology_photosynthesis.md"}
+{"question": "What is the difference between a list and a tuple in Python?", "must_include": ["mutable", "immutable"], "source": "python_basics.md"}
+{"question": "Why is def f(items=[]) a bug?", "must_include": ["shared|same list", "None"], "source": "python_basics.md"}
+{"question": "What does range(3) produce in a for loop?", "must_include": ["0", "2"], "source": "python_basics.md"}
+{"question": "How do I avoid a KeyError when reading from a dict?", "must_include": ["get"], "source": "python_basics.md"}
+{"question": "When is the median better than the mean?", "must_include": ["outlier"], "source": "statistics_basics.md"}
+{"question": "What does the 68-95-99.7 rule say?", "must_include": ["68", "95", "standard deviation|σ"], "source": "statistics_basics.md"}
+{"question": "What is a p-value?", "must_include": ["H0|null"], "source": "statistics_basics.md"}
+{"question": "Does correlation imply causation?", "must_include": ["no|not", "confound|third"], "source": "statistics_basics.md"}
+{"question": "What is a Type I error?", "must_include": ["reject", "true"], "source": "statistics_basics.md"}

@@ -1,0 +1,88 @@
+# Default: Ollama runs natively on the host (best CPU speed on Windows), the agent runs in a
+# locked-down container. Add the observability stack with:  docker compose --profile observability up -d
+name: autumn
+
+x-hardening: &hardening
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:size=64m"]
+
+services:
+  tutor:
+    build: .
+    image: autumn-tutor:latest
+    <<: *hardening
+    user: "10001:10001"
+    environment:
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      TUTOR_PROFILE: ${TUTOR_PROFILE:-standard}
+      TUTOR_VERIFY_MODE: ${TUTOR_VERIFY_MODE:-smart}
+      OTEL_EXPORTER_OTLP_ENDPOINT: ${OTEL_EXPORTER_OTLP_ENDPOINT:-}
+      GRADIO_TEMP_DIR: /tmp/gradio
+    extra_hosts: ["host.docker.internal:host-gateway"]   # needed on Linux; automatic on Docker Desktop
+    volumes:
+      - tutor-data:/data
+      - ./materials:/materials           # your notes; the app only reads + adds uploads here
+    ports:
+      - "127.0.0.1:7860:7860"            # web UI, localhost only
+      - "127.0.0.1:9464:9464"            # Prometheus metrics, localhost only
+    mem_limit: 1536m                     # the agent itself is small; models live in Ollama
+    cpus: 1.0                            # leave the CPU cores for Ollama
+    pids_limit: 256
+    restart: unless-stopped
+
+  # ---------------- observability (optional profile) ----------------
+  phoenix:                               # LLM-native tracing UI (OpenTelemetry/OpenInference), SQLite inside
+    image: arizephoenix/phoenix:latest
+    profiles: [observability]
+    ports: ["127.0.0.1:6006:6006"]
+    environment: {PHOENIX_WORKING_DIR: /phoenix}
+    volumes: [phoenix-data:/phoenix]
+    mem_limit: 768m
+
+  prometheus:
+    image: prom/prometheus:latest
+    profiles: [observability]
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=30d"]
+    volumes:
+      - ./docker/observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./docker/observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prom-data:/prometheus
+    ports: ["127.0.0.1:9090:9090"]
+    mem_limit: 384m
+
+  alertmanager:
+    image: prom/alertmanager:latest
+    profiles: [observability]
+    volumes: ["./docker/observability/alertmanager.yml:/etc/alertmanager/alertmanager.yml:ro"]
+    ports: ["127.0.0.1:9093:9093"]
+    mem_limit: 128m
+
+  alert-sink:                            # tiny receiver: writes alerts to a log + desktop-visible file
+    image: python:3.12-slim
+    profiles: [observability]
+    <<: *hardening
+    user: "10001:10001"
+    command: ["python", "/sink/alert_sink.py"]
+    volumes: ["./docker/observability/alert_sink.py:/sink/alert_sink.py:ro", "alerts:/alerts"]
+    mem_limit: 64m
+
+  grafana:
+    image: grafana/grafana:latest
+    profiles: [observability]
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+    volumes:
+      - ./docker/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./docker/observability/grafana/dashboards:/var/lib/grafana/dashboards:ro
+    ports: ["127.0.0.1:3000:3000"]
+    mem_limit: 256m
+
+volumes:
+  tutor-data:
+  phoenix-data:
+  prom-data:
+  alerts:

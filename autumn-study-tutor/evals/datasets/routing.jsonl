@@ -1,0 +1,25 @@
+{"text": "Explain photosynthesis", "pending": false, "intent": "explain"}
+{"text": "why is the sample variance divided by n-1?", "pending": false, "intent": "explain"}
+{"text": "can you help me understand while loops", "pending": false, "intent": "explain"}
+{"text": "what's the difference between median and mean", "pending": false, "intent": "explain", "complexity": "complex"}
+{"text": "compare the light-dependent reactions and the Calvin cycle step by step", "pending": false, "intent": "explain", "complexity": "complex"}
+{"text": "what does RuBisCO do", "pending": false, "intent": "explain"}
+{"text": "I don't get p-values at all", "pending": false, "intent": "explain"}
+{"text": "my code has an infinite loop, why?", "pending": false, "intent": "explain"}
+{"text": "quiz me on statistics", "pending": false, "intent": "quiz"}
+{"text": "test me on python functions", "pending": false, "intent": "quiz"}
+{"text": "give me a practice question about z-scores", "pending": false, "intent": "quiz"}
+{"text": "can you check if I really understand chloroplasts with a question?", "pending": false, "intent": "quiz"}
+{"text": "it comes from splitting water", "pending": true, "intent": "answer"}
+{"text": "B", "pending": true, "intent": "answer"}
+{"text": "the median, because it is robust to outliers", "pending": true, "intent": "answer"}
+{"text": "skip", "pending": true, "intent": "answer"}
+{"text": "make me a study plan for next week", "pending": false, "intent": "plan"}
+{"text": "what should I study today?", "pending": false, "intent": "plan"}
+{"text": "my stats exam is in 10 days, how should I prepare?", "pending": false, "intent": "plan"}
+{"text": "how am I doing?", "pending": false, "intent": "progress"}
+{"text": "show my scores", "pending": false, "intent": "progress"}
+{"text": "hi!", "pending": false, "intent": "chat"}
+{"text": "thanks, that helped", "pending": false, "intent": "chat"}
+{"text": "good night", "pending": false, "intent": "chat"}
+{"text": "explain the empirical rule instead", "pending": true, "intent": "explain"}

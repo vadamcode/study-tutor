@@ -1,0 +1,10 @@
+# CI / release gate: run_evals.py exits non-zero if any metric is below its threshold.
+routing_accuracy: 0.85
+qa_keyword_recall: 0.70
+qa_retrieval_hit_rate: 0.85
+qa_faithfulness: 3.8          # judge score, 1-5
+grading_accuracy: 0.80
+verifier_recall: 0.70          # share of bad drafts it catches
+verifier_false_flag_rate_max: 0.30
+behaviour_pass_rate: 0.66
+latency_p95_seconds_max: 90    # per turn on an i5-8250U, standard profile

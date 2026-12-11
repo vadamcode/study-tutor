@@ -1,0 +1,43 @@
+groups:
+  - name: autumn
+    rules:
+      - alert: TutorDown
+        expr: up{job="autumn"} == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "The tutor app is not responding to Prometheus."}
+
+      - alert: OllamaUnreachable
+        expr: tutor_ollama_up == 0
+        for: 2m
+        labels: {severity: critical}
+        annotations: {summary: "Ollama health check failing; every LLM call will fail."}
+
+      - alert: SlowTurns
+        expr: histogram_quantile(0.95, sum by (le) (rate(tutor_turn_latency_seconds_bucket[15m]))) > 90
+        for: 10m
+        labels: {severity: warning}
+        annotations: {summary: "p95 turn latency above 90 s. Switch to the lite profile or close other apps."}
+
+      - alert: LLMErrors
+        expr: sum(rate(tutor_llm_calls_total{status="error"}[10m])) / clamp_min(sum(rate(tutor_llm_calls_total[10m])), 1e-9) > 0.1
+        for: 5m
+        labels: {severity: warning}
+        annotations: {summary: "More than 10% of LLM calls are failing."}
+
+      - alert: VerifierRejectingMany
+        expr: sum(rate(tutor_verifier_verdicts_total{verdict="revise"}[1h])) / clamp_min(sum(rate(tutor_verifier_verdicts_total[1h])), 1e-9) > 0.3
+        for: 30m
+        labels: {severity: warning}
+        annotations: {summary: "Verifier rejects >30% of drafts: quality drift (model, prompt or materials changed?)."}
+
+      - alert: StructuredOutputFailures
+        expr: sum(rate(tutor_structured_output_failures_total[30m])) > 0.01
+        for: 15m
+        labels: {severity: warning}
+        annotations: {summary: "Models are producing invalid JSON; routing/grading fall back to defaults."}
+
+      - alert: NegativeFeedbackSpike
+        expr: sum(increase(tutor_feedback_total{rating="down"}[1d])) > 5
+        labels: {severity: info}
+        annotations: {summary: "More than 5 thumbs-down today. Check traces in Phoenix."}

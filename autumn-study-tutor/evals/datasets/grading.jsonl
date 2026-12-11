@@ -1,0 +1,12 @@
+{"question": "Where does the oxygen released in photosynthesis come from?", "answer_key": "From splitting water molecules (photolysis) in the light-dependent reactions.", "answer": "from water being split", "correct": true}
+{"question": "Where does the oxygen released in photosynthesis come from?", "answer_key": "From splitting water molecules (photolysis) in the light-dependent reactions.", "answer": "from the carbon dioxide", "correct": false}
+{"question": "Where does the oxygen released in photosynthesis come from?", "answer_key": "From splitting water molecules (photolysis) in the light-dependent reactions.", "answer": "su moleküllerinin parçalanmasından", "correct": true}
+{"question": "Why is the median more robust than the mean?", "answer_key": "Because it depends only on the middle value(s) of the sorted data, so extreme outliers barely move it.", "answer": "outliers don't really change it since it's just the middle number", "correct": true}
+{"question": "Why is the median more robust than the mean?", "answer_key": "Because it depends only on the middle value(s) of the sorted data, so extreme outliers barely move it.", "answer": "because it is the most frequent value", "correct": false}
+{"question": "What is a p-value?", "answer_key": "The probability of data at least this extreme if the null hypothesis were true.", "answer": "the probability that the null hypothesis is true", "correct": false}
+{"question": "What is a p-value?", "answer_key": "The probability of data at least this extreme if the null hypothesis were true.", "answer": "how likely we'd see results this extreme assuming H0 holds", "correct": true}
+{"question": "What does `break` do in a loop?", "answer_key": "It exits the loop immediately.", "answer": "stops the loop right away", "correct": true}
+{"question": "What does `break` do in a loop?", "answer_key": "It exits the loop immediately.", "answer": "skips to the next iteration", "correct": false}
+{"question": "Name the enzyme that fixes CO2 in the Calvin cycle.", "answer_key": "RuBisCO.", "answer": "rubisco", "correct": true}
+{"question": "Name the enzyme that fixes CO2 in the Calvin cycle.", "answer_key": "RuBisCO.", "answer": "ATP synthase", "correct": false}
+{"question": "Why does sample variance divide by n-1?", "answer_key": "Because the sample mean is estimated from the same data, dividing by n would underestimate the population variance (Bessel's correction).", "answer": "I don't know", "correct": false}

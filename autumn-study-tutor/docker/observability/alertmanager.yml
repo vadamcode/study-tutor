@@ -1,0 +1,14 @@
+route:
+  receiver: local-sink
+  group_by: [alertname]
+  group_wait: 30s
+  repeat_interval: 4h
+receivers:
+  - name: local-sink
+    webhook_configs:
+      - url: http://alert-sink:8080/alert
+        send_resolved: true
+    # To get alerts on your phone, uncomment and fill in a Telegram bot:
+    # telegram_configs:
+    #   - bot_token: "123456:ABC..."
+    #     chat_id: 123456789

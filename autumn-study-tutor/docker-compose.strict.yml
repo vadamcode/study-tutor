@@ -1,0 +1,38 @@
+# Strict sandbox: Ollama ALSO runs in a container, and the agent sits on an `internal`
+# network: it can reach Ollama and nothing else (no internet egress at all). The web UI is
+# published through a tiny socat proxy, because Docker can't publish ports from an
+# internal-only network.
+#   docker compose -f docker-compose.yml -f docker-compose.strict.yml up -d --build
+#   docker compose exec ollama ollama pull qwen3.5:2b        (only Ollama has egress, for pulls)
+# Slower than native Ollama on Windows (WSL2 overhead), but the strongest isolation here.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    volumes: [ollama-models:/root/.ollama]
+    environment: {OLLAMA_KEEP_ALIVE: 30m, OLLAMA_MAX_LOADED_MODELS: "3", OLLAMA_NUM_PARALLEL: "1"}
+    networks: [sandbox, egress]
+    mem_limit: 11g
+
+  tutor:
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+    networks: [sandbox]
+    ports: !reset []
+    depends_on: [ollama]
+
+  ui-proxy:
+    image: alpine/socat:latest
+    command: ["tcp-listen:7860,fork,reuseaddr", "tcp-connect:tutor:7860"]
+    networks: [sandbox, egress]
+    ports: ["127.0.0.1:7860:7860"]
+    read_only: true
+    cap_drop: [ALL]
+    mem_limit: 32m
+
+networks:
+  sandbox:
+    internal: true          # no route to the internet
+  egress: {}
+
+volumes:
+  ollama-models:

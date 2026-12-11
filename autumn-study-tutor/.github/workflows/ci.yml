@@ -1,0 +1,15 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements-dev.txt
+      - run: pytest -q
+      # Harness self-test with the stand-in model (fast, no Ollama needed).
+      - run: python evals/run_evals.py --fake --no-gate
+      # Real-model evals need Ollama; run them locally or on a self-hosted runner:
+      #   python evals/run_evals.py   (fails the job if a metric drops below evals/thresholds.yaml)

@@ -1,0 +1,19 @@
+# Lite profile: for when the laptop is busy or on battery. ~3 GB RAM total.
+ollama_base_url: http://localhost:11434
+num_ctx: 3072
+keep_alive: 30m
+tiers:
+  fast:   {model: qwen3.5:0.8b, temperature: 0.1, num_predict: 300, think: false}
+  strong: {model: qwen3.5:2b,   temperature: 0.4, num_predict: 600, think: false}
+  judge:  {model: qwen3.5:2b,   temperature: 0.0, num_predict: 250, think: false}
+agents:
+  router: fast
+  navigator: fast
+  tutor_simple: strong
+  tutor_complex: strong
+  quiz: strong
+  grader: strong
+  planner: strong
+  verifier: judge
+  memory: fast
+  summarizer: fast

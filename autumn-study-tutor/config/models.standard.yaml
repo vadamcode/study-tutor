@@ -1,0 +1,33 @@
+# Standard profile: tuned for a CPU-only laptop with 16 GB RAM (e.g. i5-8250U, no GPU).
+# Three tiers = model routing for cost/latency optimisation. On a local machine "cost"
+# means CPU-seconds, RAM and battery, so we only wake the 4B model when it pays off.
+ollama_base_url: http://localhost:11434   # env OLLAMA_BASE_URL overrides
+num_ctx: 4096          # small context = fast prompt processing on CPU
+keep_alive: 30m        # keep models warm between turns
+tiers:
+  fast:                # routing, memory extraction, summaries, simple answers, grading
+    model: qwen3.5:2b
+    temperature: 0.1
+    num_predict: 400
+    think: false       # thinking mode is too slow on CPU
+  strong:              # explanations of complex topics, quiz generation
+    model: qwen3.5:4b
+    temperature: 0.4
+    num_predict: 700
+    think: false
+  judge:               # verifier / LLM-as-a-judge: a DIFFERENT model family on purpose
+    model: phi4-mini    # avoids self-preference bias of a model grading itself
+    temperature: 0.0
+    num_predict: 300
+    think: null        # phi4-mini has no thinking mode, so we don't send the flag
+agents:                # default tier for each agent (router may upgrade the tutor)
+  router: fast
+  navigator: fast
+  tutor_simple: fast
+  tutor_complex: strong
+  quiz: strong
+  grader: fast
+  planner: fast
+  verifier: judge
+  memory: fast
+  summarizer: fast
